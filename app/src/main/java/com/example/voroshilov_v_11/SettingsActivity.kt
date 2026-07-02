@@ -1,20 +1,50 @@
 package com.example.voroshilov_v_11
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.widget.Button
+import android.widget.ImageView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import androidx.appcompat.widget.SwitchCompat
 
 class SettingsActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_settings)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+
+        val ivBack = findViewById<ImageView>(R.id.ivBack)
+        val switchIncoming = findViewById<SwitchCompat>(R.id.switchIncoming)
+        val switchDnd = findViewById<SwitchCompat>(R.id.switchDnd)
+        val switchAutoRenew = findViewById<SwitchCompat>(R.id.switchAutoRenew)
+        val btnReset = findViewById<Button>(R.id.btnReset)
+
+        // Возврат на предыдущий экран
+        ivBack.setOnClickListener {
+            finish()
+        }
+
+        // Логика переключателей
+        switchIncoming.setOnCheckedChangeListener { _, isChecked ->
+            val msg = if (isChecked) "Входящие звонки разрешены" else "Входящие звонки заблокированы"
+            Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+        }
+
+        switchDnd.setOnCheckedChangeListener { _, isChecked ->
+            val msg = if (isChecked) "Режим 'Не беспокоить' включен" else "Режим 'Не беспокоить' выключен"
+            Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+        }
+
+        switchAutoRenew.setOnCheckedChangeListener { _, isChecked ->
+            val msg = if (isChecked) "Автопродление включено" else "Автопродление выключено"
+            Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+        }
+
+        // Сброс всех свитчей
+        btnReset.setOnClickListener {
+            switchIncoming.isChecked = false
+            switchDnd.isChecked = false
+            switchAutoRenew.isChecked = false
+            Toast.makeText(this, "Настройки сброшены", Toast.LENGTH_SHORT).show()
         }
     }
 }

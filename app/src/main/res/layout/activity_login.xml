@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="#FFFFFF">
+
+    <TextView
+        android:id="@+id/tvScreenTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Registration"
+        android:textColor="#A0A0A0"
+        android:textSize="14sp"
+        android:layout_marginBottom="32dp"/>
+
+    <ImageView
+        android:id="@+id/ivIllustration"
+        android:layout_width="220dp"
+        android:layout_height="220dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="40dp"
+        android:src="@android:drawable/stat_sys_phone_call" />
+
+    <EditText
+        android:id="@+id/etLogin"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@drawable/bg_input_field"
+        android:hint="Логин: Username"
+        android:textColorHint="#999999"
+        android:paddingHorizontal="16dp"
+        android:inputType="textPersonName"
+        android:layout_marginBottom="16dp"
+        android:textSize="16sp"/>
+
+    <EditText
+        android:id="@+id/etPassword"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@drawable/bg_input_field"
+        android:hint="Пароль:"
+        android:textColorHint="#999999"
+        android:paddingHorizontal="16dp"
+        android:inputType="textPassword"
+        android:layout_marginBottom="40dp"
+        android:textSize="16sp"/>
+
+    <Button
+        android:id="@+id/btnAuthorize"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:backgroundTint="#6C33E8"
+        android:text="Авторизоваться"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:textAllCaps="false" />
+
+</LinearLayout>
